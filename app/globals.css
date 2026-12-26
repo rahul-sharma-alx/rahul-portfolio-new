@@ -176,5 +176,6 @@ html{scroll-behavior:smooth}
   60%{transform:translate(-50%,-50%)}}
 @keyframes sling-bob{0%,100%{transform:translateY(-50%)}50%{transform:translateY(calc(-50% - 5px))}}
 @media(max-width:640px){.sling-demo-text{left:50%;top:auto;bottom:calc(100% + 2px);
-  transform:translateX(-50%);animation:none}}
+  transform:translateX(-50%);animation:none;white-space:normal;text-align:center;
+  width:max-content;max-width:78vw;font-size:13px}}
 @media(prefers-reduced-motion:reduce){.sling-demo-hand,.sling-demo-text{animation:none}}
