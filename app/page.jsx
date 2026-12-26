@@ -8,6 +8,7 @@ import GithubProjects from "@/components/GithubProjects";
 import Lanyard from "@/components/Lanyard";
 import RotatingText from "@/components/RotatingText";
 import AgentRelay from "@/components/AgentRelay";
+import SlingButton from "@/components/SlingButton";
 import Lenis from "lenis";
 import { CARD_FRONT, CARD_BACK, BAND } from "@/components/cardImages";
 
@@ -89,6 +90,38 @@ const EXPERIENCE = [
 export default function Home() {
   const [audience, setAudience] = useState("hiring");
   const [route, setRoute] = useState("n8n");
+  const [form, setForm] = useState({ name: "", email: "", message: "" });
+  const [sent, setSent] = useState(false);
+  const [showDemo, setShowDemo] = useState(false);
+  const formRef = useRef(null);
+
+  // First visit: when the form scrolls into view, demo how to stretch the send button
+  useEffect(() => {
+    if (localStorage.getItem("sling-demo-seen")) return;
+    const el = formRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver((entries) => {
+      if (entries[0].isIntersecting) {
+        setShowDemo(true);
+        io.disconnect();
+        setTimeout(() => {
+          setShowDemo(false);
+          localStorage.setItem("sling-demo-seen", "1");
+        }, 7000);
+      }
+    }, { threshold: 0.4 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  const sendForm = () => {
+    setShowDemo(false);
+    localStorage.setItem("sling-demo-seen", "1");
+    const subject = encodeURIComponent(`Portfolio message from ${form.name || "a visitor"}`);
+    const body = encodeURIComponent(`${form.message}\n\n— ${form.name} (${form.email})`);
+    window.location.href = `mailto:rahul.sharma.alx@gmail.com?subject=${subject}&body=${body}`;
+    setSent(true);
+  };
   const heroRef = useRef(null);
   // Forward pointer events to the lanyard canvas so the card can be
   // dragged across the whole hero (overlay), without blocking links/buttons.
@@ -180,6 +213,50 @@ export default function Home() {
           </p>
         </AnimatedContent>
         <AnimatedContent variant="scale" delay={360}>
+          <form className="contact-form" ref={formRef} onSubmit={(e) => { e.preventDefault(); sendForm(); }}>
+            <div className="form-row">
+              <label>
+                Your name
+                <input required placeholder="Jane from Acme" value={form.name}
+                  onChange={(e) => setForm({ ...form, name: e.target.value })} />
+              </label>
+              <label>
+                Your email
+                <input required type="email" placeholder="jane@acme.com" value={form.email}
+                  onChange={(e) => setForm({ ...form, email: e.target.value })} />
+              </label>
+            </div>
+            <label>
+              Message
+              <textarea required rows={4} placeholder="We need a Laravel + automation build…"
+                value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} />
+            </label>
+            <div className="send-row">
+              <div className="sling-wrap">
+                {showDemo && (
+                  <div className="sling-demo" aria-hidden="true">
+                    <span className="sling-demo-hand">👆</span>
+                    <span className="sling-demo-text">Pull me back… then release to send!</span>
+                  </div>
+                )}
+                <SlingButton
+                  onSend={sendForm}
+                  padColor="#ff6b57"
+                  iconColor="#1a1208"
+                  accentColor="#ffb340"
+                  wellColor="#141c2a"
+                  bandColor="#46587a"
+                  size={64}
+                  ariaLabel="Send message"
+                />
+              </div>
+              <p className="send-hint">
+                {sent
+                  ? "Opening your email app with the message ready — just press send there."
+                  : "Drag the button back like a slingshot and release to send. A simple tap works too."}
+              </p>
+            </div>
+          </form>
           <div className="cta-row">
             <a className="cta primary" href="#contact">
               {audience === "hiring" ? "Email me about a role" : "Start a project"}
@@ -289,6 +366,50 @@ export default function Home() {
               ? "I am open to backend roles (remote-friendly) and can join immediately."
               : "Tell me what you are building — I will reply with a plan and a timeline."}
           </p>
+          <form className="contact-form" ref={formRef} onSubmit={(e) => { e.preventDefault(); sendForm(); }}>
+            <div className="form-row">
+              <label>
+                Your name
+                <input required placeholder="Jane from Acme" value={form.name}
+                  onChange={(e) => setForm({ ...form, name: e.target.value })} />
+              </label>
+              <label>
+                Your email
+                <input required type="email" placeholder="jane@acme.com" value={form.email}
+                  onChange={(e) => setForm({ ...form, email: e.target.value })} />
+              </label>
+            </div>
+            <label>
+              Message
+              <textarea required rows={4} placeholder="We need a Laravel + automation build…"
+                value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} />
+            </label>
+            <div className="send-row">
+              <div className="sling-wrap">
+                {showDemo && (
+                  <div className="sling-demo" aria-hidden="true">
+                    <span className="sling-demo-hand">👆</span>
+                    <span className="sling-demo-text">Pull me back… then release to send!</span>
+                  </div>
+                )}
+                <SlingButton
+                  onSend={sendForm}
+                  padColor="#ff6b57"
+                  iconColor="#1a1208"
+                  accentColor="#ffb340"
+                  wellColor="#141c2a"
+                  bandColor="#46587a"
+                  size={64}
+                  ariaLabel="Send message"
+                />
+              </div>
+              <p className="send-hint">
+                {sent
+                  ? "Opening your email app with the message ready — just press send there."
+                  : "Drag the button back like a slingshot and release to send. A simple tap works too."}
+              </p>
+            </div>
+          </form>
           <div className="cta-row">
             <a className="cta primary" href="mailto:rahul.sharma.alx@gmail.com">rahul.sharma.alx@gmail.com</a>
             <a className="cta" href="https://github.com/rahul-sharma-alx" target="_blank" rel="noreferrer">GitHub</a>
