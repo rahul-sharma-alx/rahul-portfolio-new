@@ -5,6 +5,7 @@ import ElasticMesh from "@/components/ElasticMesh";
 import AnimatedContent from "@/components/AnimatedContent";
 import ScrollVelocity from "@/components/ScrollVelocity";
 import GithubProjects from "@/components/GithubProjects";
+import Lanyard from "@/components/Lanyard";
 
 const PROJECTS = [
   {
@@ -61,7 +62,8 @@ export default function Home() {
         </div>
       </nav>
 
-      <header className="hero">
+      <header className="hero hero-grid">
+        <div className="hero-copy">
         <AnimatedContent variant="blur">
           <p className="kicker">Rahul Sharma · Noida, India · Immediate joiner</p>
         </AnimatedContent>
@@ -88,7 +90,9 @@ export default function Home() {
             <a className="cta" href="https://linkedin.com/in/sharma-rahul-alx" target="_blank" rel="noreferrer">LinkedIn</a>
           </div>
         </AnimatedContent>
-        <p className="hint">Psst — poke the word “fast”. It stretches.</p>
+        <p className="hint">Psst — poke the word “fast”. It stretches. Drag the ID card, click it to flip.</p>
+        </div>
+        <div className="hero-lanyard"><Lanyard /></div>
       </header>
 
       <ScrollVelocity />
