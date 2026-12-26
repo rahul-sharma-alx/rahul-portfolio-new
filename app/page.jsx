@@ -31,6 +31,45 @@ const PROJECTS = [
   },
 ];
 
+const AUTOMATION_OUTPUT = {
+  n8n: {
+    title: "n8n · lead-routing workflow (example)",
+    flow: "Website form → AI qualifies the lead → CRM entry → WhatsApp follow-up",
+    lines: [
+      "▸ Webhook received        POST /lead-capture        200 OK",
+      "▸ AI score                intent: high · budget: fit",
+      "▸ CRM                     contact created + tagged",
+      "▸ WhatsApp                template sent · delivered ✓",
+      "▸ Done in 1.8s            0 manual steps",
+    ],
+    result: "Every lead answered in seconds, day or night — no spreadsheet, no missed follow-up.",
+  },
+  zapier: {
+    title: "Zapier · order-to-invoice zap (example)",
+    flow: "New order → invoice generated → team notified → sheet updated",
+    lines: [
+      "▸ Trigger                 new order #1042",
+      "▸ Invoice                 PDF created + emailed ✓",
+      "▸ Slack                   #orders notified",
+      "▸ Google Sheets           row appended",
+      "▸ Done                    4 apps, 1 zap, 0 copy-paste",
+    ],
+    result: "The boring admin between your apps happens by itself, every single time.",
+  },
+  laravel: {
+    title: "Laravel queues · bulk jobs (example)",
+    flow: "Campaign queued → workers process → retries on failure → report",
+    lines: [
+      "▸ Job dispatched          SendCampaign · queue: mail",
+      "▸ Workers                 4 running · batches of 500",
+      "▸ Failed jobs             auto-retry with backoff",
+      "▸ Webhook                 delivery status tracked",
+      "▸ Done                    user never waits on the page",
+    ],
+    result: "Heavy work runs in the background — fast pages, nothing lost, failures retry themselves.",
+  },
+};
+
 const STACK = [
   ["Backend", ["Laravel", "PHP", "MySQL", "Redis", "REST APIs", "Queues"]],
   ["Infra", ["AWS", "Docker", "Linux", "Git", "CI basics"]],
@@ -48,6 +87,7 @@ const EXPERIENCE = [
 
 export default function Home() {
   const [audience, setAudience] = useState("hiring");
+  const [route, setRoute] = useState("n8n");
   const heroRef = useRef(null);
   // Forward pointer events to the lanyard canvas so the card can be
   // dragged across the whole hero (overlay), without blocking links/buttons.
@@ -170,6 +210,8 @@ export default function Home() {
           <div className="relay-wrap">
             <AgentRelay
               label="Router"
+              value={route}
+              onChange={setRoute}
               width={460}
               agents={[
                 { id: "n8n", name: "n8n", task: "Self-hosted workflows", color: "#ff6b57" },
@@ -177,6 +219,15 @@ export default function Home() {
                 { id: "laravel", name: "Laravel Queues", task: "Jobs, retries, webhooks", color: "#2dd4bf" },
               ]}
             />
+            <div className="relay-output" key={route}>
+              <div className="relay-output-head">
+                <span className="relay-dot" /><span className="relay-dot" /><span className="relay-dot" />
+                <span>{AUTOMATION_OUTPUT[route].title}</span>
+              </div>
+              <p className="relay-flow">{AUTOMATION_OUTPUT[route].flow}</p>
+              <pre>{AUTOMATION_OUTPUT[route].lines.join("\n")}</pre>
+              <p className="relay-result">{AUTOMATION_OUTPUT[route].result}</p>
+            </div>
           </div>
         </AnimatedContent>
       </section>
