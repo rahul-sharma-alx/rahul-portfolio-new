@@ -97,6 +97,79 @@ const JOURNEY = [
   { level: "SUMMIT", title: "Let's build yours.", text: "Backend, AI and automation — one engineer, end to end.", hue: "linear-gradient(160deg,#0a0f18,#101c30 60%,#16263f)" },
 ];
 
+
+// Animated request journey: PC -> air -> fibre -> load balancer -> Redis -> server -> response back
+const NODES = [
+  { id: "pc", x: 120, y: 470, label: "Client PC", sub: "API call", color: "#2dd4bf" },
+  { id: "air", x: 330, y: 300, label: "Air / Wi-Fi", sub: "request flies", color: "#7dd3fc" },
+  { id: "fibre", x: 540, y: 470, label: "Optical fibre", sub: "light speed", color: "#ffb340" },
+  { id: "lb", x: 740, y: 300, label: "Load balancer", sub: "routes traffic", color: "#c4b5fd" },
+  { id: "redis", x: 930, y: 470, label: "Redis cache", sub: "fast answer?", color: "#ff6b57" },
+  { id: "server", x: 1080, y: 280, label: "Laravel server", sub: "builds response", color: "#8be9c8" },
+];
+
+function JourneyVisual({ t }) {
+  // t: 0..5 across scenes. Packet travels nodes during scenes 1..3, response returns 3..4.
+  const seg = Math.min(NODES.length - 2, Math.max(0, Math.floor((t - 0.6) / 0.55)));
+  const local = Math.min(1, Math.max(0, (t - 0.6) / 0.55 - seg));
+  const returning = t > 3.4;
+  const back = Math.min(1, Math.max(0, (t - 3.4) / 1.1));
+  let px, py;
+  if (returning) {
+    const from = NODES[NODES.length - 1], to = NODES[0];
+    const arc = Math.sin(back * Math.PI) * 190;
+    px = from.x + (to.x - from.x) * back;
+    py = from.y + (to.y - from.y) * back - arc;
+  } else {
+    const a = NODES[seg], b = NODES[seg + 1];
+    const arc = Math.sin(local * Math.PI) * 60;
+    px = a.x + (b.x - a.x) * local;
+    py = a.y + (b.y - a.y) * local - arc;
+  }
+  const showPacket = t > 0.55 && t < 4.6;
+  const activeIdx = returning ? 0 : Math.min(NODES.length - 1, seg + (local > 0.85 ? 1 : 0));
+  return (
+    <svg className="journey-visual" viewBox="0 0 1200 700" aria-hidden="true">
+      <defs>
+        <linearGradient id="wire" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stopColor="#2dd4bf" /><stop offset=".5" stopColor="#ffb340" /><stop offset="1" stopColor="#ff6b57" />
+        </linearGradient>
+      </defs>
+      <path className="journey-wire" d={`M${NODES.map(n => `${n.x},${n.y}`).join(" L")}`} />
+      <path className="journey-wire journey-wire-flow" d={`M${NODES.map(n => `${n.x},${n.y}`).join(" L")}`} />
+      {returning && (
+        <path className="journey-return" d={`M${NODES[5].x},${NODES[5].y} Q600,60 ${NODES[0].x},${NODES[0].y}`} />
+      )}
+      {NODES.map((n, i) => {
+        const on = t > 0.5 + i * 0.42;
+        const active = i === activeIdx && t > 0.55 && t < 4.6;
+        return (
+          <g key={n.id} className="journey-node" style={{ opacity: on ? 1 : 0.18 }}>
+            <circle cx={n.x} cy={n.y} r={active ? 46 : 38} fill="rgba(10,15,24,.72)" stroke={n.color} strokeWidth={active ? 3.5 : 2} />
+            {n.id === "pc" && (<g stroke={n.color} fill="none" strokeWidth="3"><rect x={n.x - 20} y={n.y - 15} width="40" height="27" rx="4" /><path d={`M${n.x - 8},${n.y + 20} h16 M${n.x},${n.y + 12} v8`} /></g>)}
+            {n.id === "air" && (<g stroke={n.color} fill="none" strokeWidth="3" strokeLinecap="round"><path d={`M${n.x - 20},${n.y + 6} a26,26 0 0 1 40,0`} /><path d={`M${n.x - 12},${n.y + 14} a16,16 0 0 1 24,0`} /><circle cx={n.x} cy={n.y + 20} r="3.5" fill={n.color} /></g>)}
+            {n.id === "fibre" && (<g stroke={n.color} fill="none" strokeWidth="3" strokeLinecap="round"><path d={`M${n.x - 24},${n.y + 12} C${n.x - 8},${n.y - 18} ${n.x + 8},${n.y + 18} ${n.x + 24},${n.y - 12}`} /><circle cx={n.x - 24} cy={n.y + 12} r="4" fill={n.color} /><circle cx={n.x + 24} cy={n.y - 12} r="4" fill={n.color} /></g>)}
+            {n.id === "lb" && (<g stroke={n.color} fill="none" strokeWidth="3"><circle cx={n.x} cy={n.y} r="7" /><path d={`M${n.x},${n.y - 7} v-13 M${n.x - 6},${n.y + 4} l-14,10 M${n.x + 6},${n.y + 4} l14,10`} /><circle cx={n.x} cy={n.y - 23} r="4" fill={n.color} /><circle cx={n.x - 23} cy={n.y + 16} r="4" fill={n.color} /><circle cx={n.x + 23} cy={n.y + 16} r="4" fill={n.color} /></g>)}
+            {n.id === "redis" && (<g stroke={n.color} fill="none" strokeWidth="3"><ellipse cx={n.x} cy={n.y - 14} rx="19" ry="7" /><path d={`M${n.x - 19},${n.y - 14} v28 a19,7 0 0 0 38,0 v-28`} /><path d={`M${n.x - 19},${n.y} a19,7 0 0 0 38,0`} /></g>)}
+            {n.id === "server" && (<g stroke={n.color} fill="none" strokeWidth="3"><rect x={n.x - 19} y={n.y - 24} width="38" height="20" rx="4" /><rect x={n.x - 19} y={n.y + 2} width="38" height="20" rx="4" /><circle cx={n.x - 10} cy={n.y - 14} r="3" fill={n.color} /><circle cx={n.x - 10} cy={n.y + 12} r="3" fill={n.color} /></g>)}
+            <text x={n.x} y={n.y + 72} textAnchor="middle" className="journey-node-label">{n.label}</text>
+            <text x={n.x} y={n.y + 94} textAnchor="middle" className="journey-node-sub">{n.sub}</text>
+          </g>
+        );
+      })}
+      {showPacket && (
+        <g>
+          <circle cx={px} cy={py} r="17" fill={returning ? "#8be9c8" : "#ffb340"} opacity="0.28" />
+          <circle cx={px} cy={py} r="8" fill={returning ? "#8be9c8" : "#ffb340"} />
+          <text x={px} y={py - 26} textAnchor="middle" className="journey-packet-label">
+            {returning ? "200 OK ✓" : "GET /api"}
+          </text>
+        </g>
+      )}
+    </svg>
+  );
+}
+
 function ScrollJourney() {
   const wrapRef = useRef(null);
   const [p, setP] = useState(0);
@@ -135,6 +208,7 @@ function ScrollJourney() {
             </div>
           );
         })}
+        <JourneyVisual t={t} />
         <div className="journey-shade" />
         <div className="journey-copy">
           <p className="journey-eyebrow">The ride up</p>
