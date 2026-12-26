@@ -147,3 +147,7 @@ footer{color:var(--muted);border-top:1px solid var(--line);padding:26px 0 10px;f
   color:#8be9c8;white-space:pre-wrap;word-break:break-word}
 .relay-result{margin:14px 0 0;color:var(--muted)}
 @media(prefers-reduced-motion:reduce){.relay-output{animation:none}}
+
+/* Smooth scrolling */
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

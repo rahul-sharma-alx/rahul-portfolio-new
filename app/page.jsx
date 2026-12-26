@@ -8,6 +8,7 @@ import GithubProjects from "@/components/GithubProjects";
 import Lanyard from "@/components/Lanyard";
 import RotatingText from "@/components/RotatingText";
 import AgentRelay from "@/components/AgentRelay";
+import Lenis from "lenis";
 import { CARD_FRONT, CARD_BACK, BAND } from "@/components/cardImages";
 
 const PROJECTS = [
@@ -91,6 +92,23 @@ export default function Home() {
   const heroRef = useRef(null);
   // Forward pointer events to the lanyard canvas so the card can be
   // dragged across the whole hero (overlay), without blocking links/buttons.
+  // Buttery smooth scrolling (respect reduced-motion)
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const lenis = new Lenis({ duration: 1.15, smoothWheel: true });
+    let raf;
+    const loop = (time) => { lenis.raf(time); raf = requestAnimationFrame(loop); };
+    raf = requestAnimationFrame(loop);
+    const onClick = (e) => {
+      const a = e.target.closest('a[href^="#"]');
+      if (!a) return;
+      const target = document.querySelector(a.getAttribute("href"));
+      if (target) { e.preventDefault(); lenis.scrollTo(target, { offset: -90 }); }
+    };
+    document.addEventListener("click", onClick);
+    return () => { cancelAnimationFrame(raf); document.removeEventListener("click", onClick); lenis.destroy(); };
+  }, []);
+
   useEffect(() => {
     const hero = heroRef.current;
     if (!hero) return;
