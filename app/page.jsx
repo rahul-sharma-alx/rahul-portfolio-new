@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import TargetCursor from "@/components/TargetCursor";
 import ElasticMesh from "@/components/ElasticMesh";
 import AnimatedContent from "@/components/AnimatedContent";
@@ -45,6 +45,25 @@ const EXPERIENCE = [
 
 export default function Home() {
   const [audience, setAudience] = useState("hiring");
+  const heroRef = useRef(null);
+  // Forward pointer events to the lanyard canvas so the card can be
+  // dragged across the whole hero (overlay), without blocking links/buttons.
+  useEffect(() => {
+    const hero = heroRef.current;
+    if (!hero) return;
+    const forward = (e) => {
+      if (e.target.closest("a, button")) return;
+      const canvas = hero.querySelector(".hero-lanyard canvas");
+      if (!canvas || e.target === canvas) return;
+      canvas.dispatchEvent(new PointerEvent(e.type, {
+        clientX: e.clientX, clientY: e.clientY, pointerId: e.pointerId,
+        pointerType: e.pointerType, button: e.button, bubbles: false,
+      }));
+    };
+    const types = ["pointerdown", "pointermove", "pointerup", "pointercancel"];
+    types.forEach((t) => hero.addEventListener(t, forward));
+    return () => types.forEach((t) => hero.removeEventListener(t, forward));
+  }, []);
   return (
     <main>
       <TargetCursor />
@@ -63,7 +82,7 @@ export default function Home() {
         </div>
       </nav>
 
-      <header className="hero hero-grid">
+      <header className="hero hero-grid" ref={heroRef}>
         <div className="hero-copy">
         <AnimatedContent variant="blur">
           <p className="kicker">Rahul Sharma · Noida, India · Immediate joiner</p>

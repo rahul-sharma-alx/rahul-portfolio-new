@@ -111,8 +111,10 @@ footer{color:var(--muted);border-top:1px solid var(--line);padding:26px 0 10px;f
 .gh-link{color:var(--teal);font-weight:700}
 
 /* Hero with Lanyard */
-.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:24px;align-items:center}
-.hero-lanyard{height:560px;min-height:420px}
+.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:24px;align-items:center;position:relative}
+.hero-copy{position:relative;z-index:1}
+.hero-lanyard{position:absolute;inset:0;z-index:5;pointer-events:none}
+.hero-lanyard canvas{pointer-events:none}
 @media(max-width:900px){
   .hero-grid{grid-template-columns:1fr}
   .hero-lanyard{display:none}
