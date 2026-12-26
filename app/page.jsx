@@ -7,6 +7,7 @@ import ScrollVelocity from "@/components/ScrollVelocity";
 import GithubProjects from "@/components/GithubProjects";
 import Lanyard from "@/components/Lanyard";
 import RotatingText from "@/components/RotatingText";
+import AgentRelay from "@/components/AgentRelay";
 import { CARD_FRONT, CARD_BACK, BAND } from "@/components/cardImages";
 
 const PROJECTS = [
@@ -34,6 +35,7 @@ const STACK = [
   ["Backend", ["Laravel", "PHP", "MySQL", "Redis", "REST APIs", "Queues"]],
   ["Infra", ["AWS", "Docker", "Linux", "Git", "CI basics"]],
   ["AI", ["Gemini", "Groq", "OpenRouter", "Whisper", "Prompt design"]],
+  ["Automation", ["n8n", "Zapier", "Webhooks", "API integrations"]],
   ["Frontend", ["Blade", "JavaScript", "React basics", "Tailwind"]],
 ];
 
@@ -106,7 +108,7 @@ export default function Home() {
           <p className="rotating-line">
             Specialising in{" "}
             <RotatingText
-              texts={["Laravel APIs", "AI SaaS", "Queues & Redis", "WhatsApp flows", "Docker + AWS"]}
+              texts={["Laravel APIs", "AI SaaS", "Queues & Redis", "WhatsApp flows", "n8n + Zapier", "Docker + AWS"]}
               effect="slide"
               direction="up"
               highlight={true}
@@ -154,6 +156,29 @@ export default function Home() {
       <section id="github" className="section">
         <AnimatedContent variant="wipe"><h2>From my GitHub</h2></AnimatedContent>
         <GithubProjects />
+      </section>
+
+      <section id="automation" className="section">
+        <AnimatedContent variant="wipe"><h2>Automation I build</h2></AnimatedContent>
+        <AnimatedContent variant="slide">
+          <p className="lede">
+            I wire systems together with <strong>n8n</strong> and <strong>Zapier</strong> —
+            webhooks, APIs and AI steps routed to the right place. Pick a route:
+          </p>
+        </AnimatedContent>
+        <AnimatedContent variant="scale" delay={120}>
+          <div className="relay-wrap">
+            <AgentRelay
+              label="Router"
+              width={460}
+              agents={[
+                { id: "n8n", name: "n8n", task: "Self-hosted workflows", color: "#ff6b57" },
+                { id: "zapier", name: "Zapier", task: "App-to-app zaps", color: "#ffb340" },
+                { id: "laravel", name: "Laravel Queues", task: "Jobs, retries, webhooks", color: "#2dd4bf" },
+              ]}
+            />
+          </div>
+        </AnimatedContent>
       </section>
 
       <section id="stack" className="section">
