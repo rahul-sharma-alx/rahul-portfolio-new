@@ -87,6 +87,90 @@ const EXPERIENCE = [
   { role: "BCA", org: "Gorakh Singh College", when: "" },
 ];
 
+
+const JOURNEY = [
+  { level: "GROUND", title: "Where it starts", text: "Clean Laravel foundations — routes, Eloquent, MySQL done right.", hue: "linear-gradient(160deg,#101827,#1b2a44 60%,#24365a)" },
+  { level: "LEVEL 08", title: "APIs that stay fast", text: "REST APIs with caching, pagination and response times that hold under load.", hue: "linear-gradient(160deg,#0e1a24,#12303a 60%,#175263)" },
+  { level: "LEVEL 16", title: "Queues & Redis", text: "Heavy work moves to the background — jobs, retries, nothing lost.", hue: "linear-gradient(160deg,#181226,#2a1c44 60%,#3d2a63)" },
+  { level: "LEVEL 24", title: "AI products", text: "PaperPilot and VoiceRx — Gemini, Groq and Whisper wired into real products.", hue: "linear-gradient(160deg,#241318,#40202a 60%,#5c2d38)" },
+  { level: "LEVEL 32", title: "Automation", text: "n8n and Zapier routes that answer leads and move data by themselves.", hue: "linear-gradient(160deg,#241a0e,#40301a 60%,#5c4423)" },
+  { level: "SUMMIT", title: "Let's build yours.", text: "Backend, AI and automation — one engineer, end to end.", hue: "linear-gradient(160deg,#0a0f18,#101c30 60%,#16263f)" },
+];
+
+function ScrollJourney() {
+  const wrapRef = useRef(null);
+  const [p, setP] = useState(0);
+  useEffect(() => {
+    let raf;
+    let cur = 0;
+    const loop = () => {
+      const el = wrapRef.current;
+      if (el) {
+        const rect = el.getBoundingClientRect();
+        const total = el.offsetHeight - window.innerHeight;
+        const target = Math.min(1, Math.max(0, -rect.top / Math.max(total, 1)));
+        cur += (target - cur) * 0.085;
+        if (Math.abs(target - cur) < 0.0005) cur = target;
+        setP(cur);
+      }
+      raf = requestAnimationFrame(loop);
+    };
+    raf = requestAnimationFrame(loop);
+    return () => cancelAnimationFrame(raf);
+  }, []);
+  const t = p * (JOURNEY.length - 1);
+  const active = Math.round(t);
+  return (
+    <section className="journey" ref={wrapRef} aria-label="Scroll journey">
+      <div className="journey-stage">
+        {JOURNEY.map((scene, i) => {
+          const d = t - i;
+          const opacity = Math.max(0, 1 - Math.abs(d));
+          const scale = 1.12 - 0.12 * Math.max(0, 1 - Math.abs(d)) + Math.max(0, d) * 0.18;
+          return (
+            <div key={scene.level} className="journey-layer"
+              style={{ background: scene.hue, opacity, transform: `scale(${scale})`, visibility: opacity <= 0.01 ? "hidden" : "visible" }}>
+              <div className="journey-grid" />
+              <div className="journey-glow" />
+            </div>
+          );
+        })}
+        <div className="journey-shade" />
+        <div className="journey-copy">
+          <p className="journey-eyebrow">The ride up</p>
+          {JOURNEY.map((scene, i) => {
+            const d = t - i;
+            const opacity = Math.max(0, 1 - Math.abs(d) * 1.6);
+            return (
+              <div key={scene.level} className="journey-scene"
+                style={{ opacity, transform: `translateY(${-d * 46}px)`, filter: `blur(${Math.abs(d) * 7}px)`, visibility: opacity <= 0.01 ? "hidden" : "visible" }}>
+                <h2>{scene.title}</h2>
+                <p>{scene.text}</p>
+              </div>
+            );
+          })}
+        </div>
+        <div className="journey-rail" aria-hidden="true">
+          <span className="journey-rail-word">LEVEL</span>
+          <span className="journey-rail-line"><span style={{ height: `${p * 100}%` }} /></span>
+          <span className="journey-rail-dot" style={{ top: `${p * 100}%` }} />
+        </div>
+        <div className="journey-counter" aria-hidden="true">
+          <span className="journey-counter-small">{active === JOURNEY.length - 1 ? "SUMMIT LEVEL" : "CLIMBING"}</span>
+          <span className="journey-counter-big">{JOURNEY[active].level}</span>
+        </div>
+        <div className="journey-dashes" aria-hidden="true">
+          {JOURNEY.map((scene, i) => (
+            <span key={scene.level} className={i === active ? "on" : ""} />
+          ))}
+        </div>
+        <div className="journey-trace" aria-hidden="true"
+          style={{ transform: `scaleY(${Math.max(0, Math.min(1, (p - 0.86) / 0.14))})`, opacity: p > 0.86 ? 1 : 0 }} />
+      </div>
+    </section>
+  );
+}
+
 export default function Home() {
   const [audience, setAudience] = useState("hiring");
   const [route, setRoute] = useState("n8n");
@@ -271,6 +355,7 @@ export default function Home() {
       </header>
 
       <ScrollVelocity />
+      <ScrollJourney />
 
       <section id="work" className="section">
         <AnimatedContent variant="wipe"><h2>Selected work</h2></AnimatedContent>
