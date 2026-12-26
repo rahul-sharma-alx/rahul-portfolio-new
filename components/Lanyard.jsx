@@ -9,8 +9,8 @@ const CARD_SIZES = {
   portrait: [1.6, 2.25],
   landscape: [2.25, 1.6]
 };
-const ANCHORS = { left: 0.27, center: 0.5, right: 0.73 };
-const THICKNESS = 0.018;
+const ANCHORS = { left: 0.27, center: 0.5, right: 0.82 };
+const THICKNESS = 0.055;
 const BEVEL = 0.007;
 const JOINTS = 4;
 const NODE_WEIGHT = 1 / 0.05;
