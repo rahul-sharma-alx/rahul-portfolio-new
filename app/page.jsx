@@ -6,6 +6,7 @@ import AnimatedContent from "@/components/AnimatedContent";
 import ScrollVelocity from "@/components/ScrollVelocity";
 import GithubProjects from "@/components/GithubProjects";
 import Lanyard from "@/components/Lanyard";
+import { CARD_FRONT, CARD_BACK, BAND } from "@/components/cardImages";
 
 const PROJECTS = [
   {
@@ -92,7 +93,7 @@ export default function Home() {
         </AnimatedContent>
         <p className="hint">Psst — poke the word “fast”. It stretches. Drag the ID card, click it to flip.</p>
         </div>
-        <div className="hero-lanyard"><Lanyard /></div>
+        <div className="hero-lanyard"><Lanyard frontImage={CARD_FRONT} backImage={CARD_BACK} strapImage={BAND} anchor="right" /></div>
       </header>
 
       <ScrollVelocity />

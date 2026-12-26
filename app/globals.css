@@ -115,5 +115,5 @@ footer{color:var(--muted);border-top:1px solid var(--line);padding:26px 0 10px;f
 .hero-lanyard{height:560px;min-height:420px}
 @media(max-width:900px){
   .hero-grid{grid-template-columns:1fr}
-  .hero-lanyard{height:460px;order:-1}
+  .hero-lanyard{display:none}
 }
