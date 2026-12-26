@@ -130,7 +130,7 @@ export default function Home() {
         </AnimatedContent>
         <p className="hint">Psst — poke the word “fast”. It stretches. Drag the ID card, click it to flip.</p>
         </div>
-        <div className="hero-lanyard"><Lanyard frontImage={CARD_FRONT} backImage={CARD_BACK} strapImage={BAND} anchor="right" size={0.45} /></div>
+        <div className="hero-lanyard"><Lanyard frontImage={CARD_FRONT} backImage={CARD_BACK} strapImage={BAND} anchor="right" size={0.45} strapLength={0.3} /></div>
       </header>
 
       <ScrollVelocity />
