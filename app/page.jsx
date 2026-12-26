@@ -6,6 +6,7 @@ import AnimatedContent from "@/components/AnimatedContent";
 import ScrollVelocity from "@/components/ScrollVelocity";
 import GithubProjects from "@/components/GithubProjects";
 import Lanyard from "@/components/Lanyard";
+import RotatingText from "@/components/RotatingText";
 import { CARD_FRONT, CARD_BACK, BAND } from "@/components/cardImages";
 
 const PROJECTS = [
@@ -99,6 +100,23 @@ export default function Home() {
             {audience === "hiring"
               ? "Backend software engineer (Laravel/PHP) with production SaaS experience — APIs, queues, Redis, AWS and AI integrations. Looking for a product team where culture and craft both matter."
               : "Need a Laravel backend, an AI feature, or a full SaaS MVP? I design, build and ship it — clean APIs, queues, caching and deployment included."}
+          </p>
+        </AnimatedContent>
+        <AnimatedContent variant="slide" delay={300}>
+          <p className="rotating-line">
+            Specialising in{" "}
+            <RotatingText
+              texts={["Laravel APIs", "AI SaaS", "Queues & Redis", "WhatsApp flows", "Docker + AWS"]}
+              effect="slide"
+              direction="up"
+              highlight={true}
+              highlightColor="#ff6b57"
+              staggerFrom="last"
+              staggerDuration={0.025}
+              splitLevelClassName="rotating-mask"
+              rotationInterval={2200}
+              pauseOnHover={true}
+            />
           </p>
         </AnimatedContent>
         <AnimatedContent variant="scale" delay={360}>
