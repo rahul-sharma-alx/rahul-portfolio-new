@@ -3,6 +3,8 @@ import { useState } from "react";
 import TargetCursor from "@/components/TargetCursor";
 import ElasticMesh from "@/components/ElasticMesh";
 import AnimatedContent from "@/components/AnimatedContent";
+import ScrollVelocity from "@/components/ScrollVelocity";
+import GithubProjects from "@/components/GithubProjects";
 
 const PROJECTS = [
   {
@@ -48,6 +50,7 @@ export default function Home() {
         <span className="logo">RS<span>.</span></span>
         <div className="nav-links">
           <a href="#work">Work</a>
+          <a href="#github">GitHub</a>
           <a href="#stack">Stack</a>
           <a href="#experience">Experience</a>
           <a href="#contact">Contact</a>
@@ -88,6 +91,8 @@ export default function Home() {
         <p className="hint">Psst — poke the word “fast”. It stretches.</p>
       </header>
 
+      <ScrollVelocity />
+
       <section id="work" className="section">
         <AnimatedContent variant="wipe"><h2>Selected work</h2></AnimatedContent>
         <div className="cards">
@@ -102,6 +107,11 @@ export default function Home() {
             </AnimatedContent>
           ))}
         </div>
+      </section>
+
+      <section id="github" className="section">
+        <AnimatedContent variant="wipe"><h2>From my GitHub</h2></AnimatedContent>
+        <GithubProjects />
       </section>
 
       <section id="stack" className="section">

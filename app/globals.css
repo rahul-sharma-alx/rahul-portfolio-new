@@ -100,3 +100,12 @@ footer{color:var(--muted);border-top:1px solid var(--line);padding:26px 0 10px;f
   .tc-ring{animation:none}
   html{scroll-behavior:auto}
 }
+
+/* Scroll Velocity */
+.scroll-velocity{overflow:hidden;padding:20px 0;border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);white-space:nowrap}
+.sv-track{display:inline-flex;will-change:transform}
+.sv-track span{font-size:clamp(26px,4vw,44px);font-weight:800;letter-spacing:.04em;
+  color:transparent;-webkit-text-stroke:1.5px var(--muted);padding-right:12px}
+.gh-card{display:block;text-decoration:none}
+.gh-link{color:var(--teal);font-weight:700}
