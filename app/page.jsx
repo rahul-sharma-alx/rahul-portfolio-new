@@ -9,6 +9,7 @@ import Lanyard from "@/components/Lanyard";
 import RotatingText from "@/components/RotatingText";
 import AgentRelay from "@/components/AgentRelay";
 import SlingButton from "@/components/SlingButton";
+import ScrollMotion from "@/components/ScrollMotion";
 import Lenis from "lenis";
 import { CARD_FRONT, CARD_BACK, BAND } from "@/components/cardImages";
 
@@ -319,6 +320,7 @@ export default function Home() {
   return (
     <main>
       <TargetCursor />
+      <ScrollMotion />
       <nav className="nav">
         <span className="logo">RS<span>.</span></span>
         <div className="nav-links">
